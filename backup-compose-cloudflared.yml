@@ -1,0 +1,11 @@
+services:
+  cloudflared:
+    container_name: cloudflared
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=eyJhIjoiODg2OGZkMDRkMjhlNzdmNmFjOGM4M2U4OWQyMzYwZmMiLCJ0IjoiMDc0NGVkZjUtOTBjNi00ZTkxLThjZGQtOWRiNGI4NTdhMzNmIiwicyI6Ik1tSTFOMk5qTlRJdE9UUTVPUzAwTnprM0xXSmpZemN0TTJNME5EZGlZemhpTVRFNCJ9
+    privileged: true
+    network_mode: host
+
